@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "890684101068",
+    "project_id": "talent-go-20700",
+    "storage_bucket": "talent-go-20700.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:890684101068:android:2794beb48d386d5bdd8d69",
+        "android_client_info": {
+          "package_name": "com.example.graduation_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLwd2P9Bg9EqbIwD-2INLjHPxRdI2I6Jw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
