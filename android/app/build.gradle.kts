@@ -20,7 +20,7 @@ android {
 
     defaultConfig {
         // Make sure to set your unique Application ID.
-        applicationId = "com.example.graduation_app"
+        applicationId = "com.sharaf123.graduation_app"
         // You may change these as needed.
         minSdk = flutter.minSdkVersion
         targetSdk = 36
