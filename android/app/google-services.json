@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:890684101068:android:2794beb48d386d5bdd8d69",
+        "mobilesdk_app_id": "1:890684101068:android:53e9c83ad5d9f3c5dd8d69",
         "android_client_info": {
-          "package_name": "com.example.graduation_app"
+          "package_name": "com.sharaf123.graduation_app"
         }
       },
       "oauth_client": [],
