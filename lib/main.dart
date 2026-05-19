@@ -1,36 +1,48 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'firebase_options.dart';
 import 'screens/home_page.dart';
 import 'screens/company_dashboard_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await Firebase.initializeApp();
   runApp(const MyApp());
 }
 
 final ThemeData purpleTheme = ThemeData(
   primarySwatch: Colors.purple,
   primaryColor: Colors.purple,
-  colorScheme: ColorScheme.fromSwatch(
-    primarySwatch: Colors.purple,
-  ).copyWith(secondary: Colors.deepPurpleAccent),
-  inputDecorationTheme: const InputDecorationTheme(
-    border: OutlineInputBorder(),
-    focusedBorder: OutlineInputBorder(
-      borderSide: BorderSide(color: Colors.purple, width: 2.0),
+  scaffoldBackgroundColor: const Color(
+    0xFFF8F9FA,
+  ), // الخلفية الرمادية الفاتحة المريحة للعين
+
+  inputDecorationTheme: InputDecorationTheme(
+    filled: true,
+    fillColor: Colors.purple.withOpacity(0.04), // خلفية ناعمة جوه حقول الإدخال
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide.none, // إخفاء البوردر الحاد القديم
     ),
-    labelStyle: TextStyle(color: Colors.purple),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide(color: Colors.purple.withOpacity(0.1), width: 1),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: const BorderSide(color: Colors.purple, width: 2.0),
+    ),
+    labelStyle: const TextStyle(color: Colors.purple, fontSize: 14),
   ),
+
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: Colors.purple,
       foregroundColor: Colors.white,
-      textStyle: const TextStyle(fontWeight: FontWeight.bold),
-      minimumSize: const Size(double.infinity, 50),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+      minimumSize: const Size(double.infinity, 54), // طول مناسب ومريح للضغط
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      elevation: 2,
     ),
   ),
 );
@@ -329,18 +341,18 @@ class _RegisterPageState extends State<RegisterPage> {
     }
     setState(() => isLoading = true);
     try {
-      // Try registration with Firebase Auth
+      // 1. إنشاء الحساب بالإيميل والباسورد
       UserCredential userCredential = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(
             email: _emailController.text.trim(),
             password: _passwordController.text,
           );
 
-      // In real app: Save role info to Firestore/Database, not just email conventions!
-      final bool isCompanyAcc = _role == UserRole.company;
-      final bool isStudentAcc = _role == UserRole.student;
+      // 🔥 2. السطر السحري الناقص (تحديث الاسم الحقيقي داخل الـ Firebase Auth):
+      await userCredential.user?.updateDisplayName(_nameController.text.trim());
 
-      // Simulate by email to check valid registration (in real app, you store role separately)
+      final bool isCompanyAcc = _role == UserRole.company;
+
       if (isCompanyAcc && !_emailController.text.contains("company")) {
         showError(
           'Company accounts must have "company" in the email for this demo.',
@@ -356,7 +368,6 @@ class _RegisterPageState extends State<RegisterPage> {
         ),
       );
 
-      // After registration, go back to login page
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (context) => const LoginPage()),
